@@ -1,0 +1,125 @@
+<%- include("../partials/head", { pageTitle: "Edit Profile | Bilal" }) %>
+<%- include("../partials/navbar") %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="pill">⚙️ Settings</p>
+    <h1>Edit <span class="accent">Profile</span></h1>
+    <p class="subtext">
+      Update your profile information and upload a new profile photo.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="settings-layout">
+      
+      <!-- LEFT: SETTINGS MENU -->
+      <aside class="settings-menu">
+        <h2>Menu</h2>
+        <a href="/profile/edit" class="settings-link">👤 Edit Profile</a>
+        <a href="/settings/password" class="settings-link">🔒 Change Password</a>
+        <a href="/settings/appearance" class="settings-link">🌙 Appearance</a>
+        <div class="settings-divider"></div>
+        <form action="/logout" method="POST" class="settings-form">
+          <button type="submit" class="settings-danger">🚪 Logout</button>
+        </form>
+      </aside>
+
+      <!-- RIGHT: EDIT PROFILE FORM -->
+      <main class="settings-content">
+        <div class="card settings-card">
+          <h2>Profile Information</h2>
+          <p class="muted">Update your profile details below.</p>
+
+          <% if (typeof error !== 'undefined' && error) { %>
+            <div style="background-color: #fee; border: 1px solid #fcc; color: #c33; padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem;">
+              <strong>Error:</strong> <%= error %>
+            </div>
+          <% } %>
+
+          <form class="form" action="/profile/edit" method="POST" enctype="multipart/form-data">
+            
+            <!-- Current Profile Photo -->
+            <div style="margin-bottom: 2rem; text-align: center;">
+              <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Current Profile Photo</label>
+                <div style="display: inline-block; border-radius: 50%; overflow: hidden; border: 3px solid var(--accent, #007bff); padding: 3px;">
+                  <img 
+                    src="<%= user?.photo ? user.photo : '/images/default-user.png' %>" 
+                    alt="Profile Photo" 
+                    style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; display: block;"
+                    id="currentPhoto"
+                  />
+                </div>
+              </div>
+              
+              <!-- File Upload -->
+              <div style="margin-top: 1rem;">
+                <label for="photo" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Upload New Photo</label>
+                <input 
+                  type="file" 
+                  name="photo" 
+                  id="photo" 
+                  accept="image/*"
+                  style="margin-bottom: 0.5rem;"
+                  onchange="previewImage(this)"
+                />
+                <p class="muted" style="font-size: 0.875rem; margin-top: 0.25rem;">
+                  Accepted formats: JPG, PNG, GIF, WEBP (Max 5MB)
+                </p>
+              </div>
+            </div>
+
+            <!-- Name Field -->
+            <div class="form-control" style="margin-bottom: 1.5rem;">
+              <label for="name">Name</label>
+              <input 
+                type="text" 
+                name="name" 
+                id="name" 
+                value="<%= user?.name || '' %>"
+                placeholder="Your name"
+                required
+              />
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-control" style="margin-bottom: 1.5rem;">
+              <label for="email">Email</label>
+              <input 
+                type="email" 
+                name="email" 
+                id="email" 
+                value="<%= user?.email || '' %>"
+                placeholder="your.email@example.com"
+                required
+              />
+            </div>
+
+            <!-- Submit Button -->
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+              <button class="btn form-btn" type="submit">Save Changes</button>
+              <a href="/profile" class="btn-outline" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<script>
+  function previewImage(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('currentPhoto').src = e.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+</script>
+
+<%- include("../partials/footer") %>

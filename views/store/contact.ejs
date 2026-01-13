@@ -1,0 +1,50 @@
+<%- include("../partials/head", { pageTitle: "Contact | Bilal" }) %>
+<%- include("../partials/navbar") %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="pill">📩 Contact</p>
+    <h1>Let's <span class="accent">connect</span></h1>
+    <p class="subtext">
+      For collaboration, feedback, and internship opportunities.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="contact-grid">
+      <div class="card">
+        <h2>Contact Info</h2>
+        <p class="para">I respond fast on LinkedIn and email.</p>
+
+        <div class="contact-info">
+          <p><b>Email:</b><a href="mailto:bilalhyder889@gmail.com">bilalhyder889@gmail.com</a></p>
+          <p><b>GitHub:</b> <a href="https://github.com/bilalhydercodes">bilalhydercodes</a></p>
+          <p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/mahammad-bilal-hyder-493295356/">LinkedIn</a></p>
+          <p><b>Location:</b> Punjab, India</p>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="mailto:bilalhyder889@gmail.com">Email Me</a>
+          <a class="btn-outline" href="https://github.com/bilalhydercodes" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Send a message</h2>
+
+        <form class="form" action="/contact" method="POST">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Your email" required />
+          <textarea name="message" rows="6" placeholder="Your message" required></textarea>
+          <button class="btn form-btn" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,102 @@
+<%- include("../partials/head", { pageTitle: "Settings | Bilal" }) %>
+<%- include("../partials/navbar") %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="pill">⚙️ Settings</p>
+    <h1>Account <span class="accent">Settings</span></h1>
+    <p class="subtext">
+      Manage your profile, update security and control your account.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="settings-layout">
+
+      <!-- LEFT: SETTINGS MENU -->
+      <aside class="settings-menu">
+        <h2>Menu</h2>
+
+        <a href="/profile/edit" class="settings-link">👤 Edit Profile</a>
+        <a href="/settings/password" class="settings-link">🔒 Change Password</a>
+        <a href="/settings/appearance" class="settings-link">🌙 Appearance</a>
+
+        <div class="settings-divider"></div>
+
+        <form action="/logout" method="POST" class="settings-form">
+          <button type="submit" class="settings-danger">🚪 Logout</button>
+        </form>
+
+        <form action="/settings/delete-account" method="POST" class="settings-form">
+          <button type="submit" class="settings-danger outline">❌ Delete Account</button>
+        </form>
+      </aside>
+
+
+      <!-- RIGHT: CONTENT -->
+      <main class="settings-content">
+
+        <!-- ACCOUNT CARD -->
+        <div class="card settings-card">
+          <div class="settings-top">
+            <div class="settings-avatar">
+              <img
+                src="<%= user?.photo ? user.photo : '/images/default-user.png' %>"
+                alt="Profile"
+              />
+            </div>
+
+            <div>
+              <h2 class="settings-name"><%= user?.name || "User" %></h2>
+              <p class="settings-email"><%= user?.email || "youremail@example.com" %></p>
+              <p class="muted">You can update profile photo, bio & skills from Edit Profile.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="card settings-card">
+          <h2>Quick Actions</h2>
+          <p class="muted">Most used settings.</p>
+
+          <div class="settings-actions">
+            <a href="/profile/edit" class="btn-outline">Edit Profile</a>
+            <a href="/settings/password" class="btn-outline">Change Password</a>
+            <a href="/settings/appearance" class="btn-outline">Appearance</a>
+          </div>
+        </div>
+
+        <!-- SECURITY -->
+        <div class="card settings-card">
+          <h2>Security</h2>
+          <p class="muted">
+            Always keep a strong password and never share your login details.
+          </p>
+
+          <div class="security-grid">
+            <div class="security-box">
+              <p class="security-title">Password</p>
+              <p class="muted">Update your password regularly.</p>
+              <a href="/settings/password" class="link">Update Password →</a>
+            </div>
+
+            <div class="security-box">
+              <p class="security-title">Account</p>
+              <p class="muted">Logout if you are using shared device.</p>
+              <form action="/logout" method="POST">
+                <button type="submit" class="link-btn">Logout →</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+</section>
+
+<%- include("../partials/footer") %>

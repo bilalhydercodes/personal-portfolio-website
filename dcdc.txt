@@ -1,0 +1,1 @@
+<%= user?.photo ? user.photo : '/images/default-user.png' %>

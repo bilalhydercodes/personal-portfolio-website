@@ -1,0 +1,29 @@
+<%- include('../partials/head.ejs') %>
+    </head>
+
+    <body>
+        <%- include('../partials/navbar.ejs') %>
+        <main class="auth-container">
+            <div class="auth-card">
+                <h1>Signup</h1>
+                <form class="login-form" action="/signup" method="POST">
+                    <div class="form-control">
+                        <label for="email">E-Mail</label>
+                        <input type="email" name="email" id="email">
+                    </div>
+                    <div class="form-control">
+                        <label for="password">Password</label>
+                        <input type="password" name="password" id="password">
+                    </div>
+                    <div class="form-control">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" name="confirmPassword" id="confirmPassword">
+                    </div>
+                    <button class="btn" type="submit">Signup</button>
+                </form>
+                <div class="centered">
+                    <a href="/login">Login</a>
+                </div>
+            </div>
+        </main>
+        <%- include('../partials/footer.ejs') %>

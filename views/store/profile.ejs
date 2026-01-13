@@ -1,0 +1,160 @@
+<%- include("../partials/head", { pageTitle: "Profile | Bilal" }) %>
+<%- include("../partials/navbar") %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="pill">👤 Profile</p>
+    <h1>Welcome back, <span class="accent"><%= user?.name || "User" %></span></h1>
+    <p class="subtext">
+      Manage your profile, view your statistics, and customize your account settings.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="profile-layout">
+      
+      <!-- LEFT CARD - MAIN PROFILE -->
+      <div class="profile-card">
+        <div class="profile-top">
+          <!-- Profile Photo -->
+          <div class="profile-photo">
+            <% 
+              let defaultAvatar = 'https://ui-avatars.com/api/?name=User&background=2563eb&color=fff&size=200';
+              if (user && user.name) {
+                defaultAvatar = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.name) + '&background=2563eb&color=fff&size=200';
+              }
+              const avatarSrc = (user && user.photo) ? user.photo : defaultAvatar;
+            %>
+            <img
+              src="<%= avatarSrc %>"
+              alt="Profile Photo"
+            />
+            <a href="/profile/edit" class="photo-upload-btn" title="Change Profile Photo">
+              📷
+            </a>
+          </div>
+
+          <!-- User Details -->
+          <div class="profile-details">
+            <h2 class="profile-name"><%= user?.name || "Your Name" %></h2>
+            <p class="profile-email"><%= user?.email || "youremail@example.com" %></p>
+            <p class="profile-role"><%= user?.role || "Developer" %></p>
+          </div>
+        </div>
+
+        <!-- Profile Photo Upload Notice -->
+        <% if (!user?.photo || user.photo === '/images/default-user.png') { %>
+        <div class="profile-upload-notice">
+          <h3>📸 Complete Your Profile</h3>
+          <p class="muted" style="margin-bottom: 0;">
+            Add a profile photo to make your account more personal and professional.
+          </p>
+          <a href="/profile/edit" class="btn">Upload Photo Now →</a>
+        </div>
+        <% } %>
+
+        <!-- About Section -->
+        <div class="profile-section">
+          <h3>About Me</h3>
+          <p class="muted" style="line-height: 1.8;">
+            <%= user?.about || "Welcome to my profile! I'm passionate about building amazing web applications and continuously learning new technologies. Feel free to explore my projects and connect with me." %>
+          </p>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="profile-section">
+          <h3>Skills & Technologies</h3>
+          <div class="tags">
+            <% if(user?.skills && user.skills.length > 0){ %>
+              <% user.skills.forEach(skill => { %>
+                <span><%= skill %></span>
+              <% }) %>
+            <% } else { %>
+              <span>JavaScript</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>MongoDB</span>
+              <span>React</span>
+              <span>HTML/CSS</span>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="profile-actions">
+          <a href="/profile/edit" class="btn">
+            <span>✏️</span> Edit Profile
+          </a>
+          <a href="/profile/edit" class="btn-outline">
+            <span>📸</span> Upload Photo
+          </a>
+          <form action="/postlogout" method="POST">
+            <button type="submit" class="btn danger">🚪 Logout</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE - STATS & LINKS -->
+      <div class="profile-side">
+        <!-- Statistics Dashboard -->
+        <div class="card">
+          <h2 style="margin-bottom: 8px;">📊 Dashboard</h2>
+          <p class="muted" style="margin-bottom: 16px;">Your account statistics</p>
+          <div class="stats-grid">
+            <div class="stat">
+              <p class="stat-num"><%= user?.stats?.projects ?? 0 %></p>
+              <p class="stat-label">Projects</p>
+            </div>
+            <div class="stat">
+              <p class="stat-num"><%= user?.stats?.notes ?? 0 %></p>
+              <p class="stat-label">Notes</p>
+            </div>
+            <div class="stat">
+              <p class="stat-num"><%= user?.stats?.jobs ?? 0 %></p>
+              <p class="stat-label">Jobs</p>
+            </div>
+            <div class="stat">
+              <p class="stat-num"><%= user?.stats?.days ?? 1 %></p>
+              <p class="stat-label">Active Days</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="card">
+          <h2 style="margin-bottom: 8px;">🔗 Quick Links</h2>
+          <p class="muted" style="margin-bottom: 16px;">Navigate quickly</p>
+          <div class="quick-links">
+            <a class="quick-link" href="/profile/edit">
+              <span>📸</span> Upload Photo
+            </a>
+            <a class="quick-link" href="/projects">
+              <span>💼</span> My Projects
+            </a>
+            <a class="quick-link" href="/contact">
+              <span>📩</span> Contact
+            </a>
+            <a class="quick-link" href="https://github.com/bilalhydercodes" target="_blank">
+              <span>🌐</span> GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Account Info Card -->
+        <div class="card" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 1px solid #bfdbfe;">
+          <h2 style="margin-bottom: 8px; color: var(--primary-color-dark);">ℹ️ Account Info</h2>
+          <p class="muted" style="margin-bottom: 12px; font-size: 13px;">
+            Member since: <strong><%= new Date(user?.createdAt || Date.now()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></strong>
+          </p>
+          <p class="muted" style="font-size: 13px; margin: 0;">
+            Your account is active and secure. Keep your profile updated!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include("../partials/footer") %>

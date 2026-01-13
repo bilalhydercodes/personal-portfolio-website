@@ -1,0 +1,27 @@
+<%- include("../partials/head", { pageTitle: "404 | Page Not Found" }) %>
+<%- include("../partials/navbar") %>
+
+<section class="error-page">
+  <div class="container error-inner">
+    
+    <div class="error-card">
+      <p class="error-badge">404</p>
+      <h1>Page not found</h1>
+      <p class="error-text">
+        Oops! The page you are looking for doesn’t exist or may have been moved.
+      </p>
+
+      <div class="error-actions">
+        <a class="btn" href="/">Go Home</a>
+        <a class="btn-outline" href="/#contact">Contact</a>
+      </div>
+
+      <p class="error-small">
+        If you think this is a mistake, check the URL or go back to homepage.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<%- include("../partials/footer") %>
